@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraPortal | Secure Land Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        /* Stronger, more defined shadows for this theme */
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .hover-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(30, 58, 138, 0.15), 0 10px 10px -5px rgba(30, 58, 138, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 antialiased">
+
+    <nav class="bg-blue-900 text-white shadow-lg w-full z-50 top-0 fixed transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-map text-amber-400 text-3xl"></i>
+                    <span class="font-bold text-2xl tracking-tight text-white">TerraPortal</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-blue-100 hover:text-amber-400 font-medium transition-colors">Home</a>
+                    <a href="#" class="text-blue-100 hover:text-amber-400 font-medium transition-colors">Allotment Slots</a>
+                    <a href="#" class="text-blue-100 hover:text-amber-400 font-medium transition-colors">Applications</a>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 bg-blue-800 hover:bg-blue-700 text-white px-5 py-2.5 rounded-md font-medium transition-all duration-300 focus:outline-none border border-blue-700">
+                            <i class="far fa-user-circle"></i> Login Access
+                            <i class="fas fa-caret-down text-xs transition-transform group-hover:rotate-180 text-amber-400"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-56 bg-white rounded-md shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border-t-4 border-amber-500">
+                            <a href="#" class="flex items-center gap-3 px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 transition-colors font-medium">
+                                <i class="fas fa-user text-blue-800 w-4"></i> Applicant Login
+                            </a>
+                            <div class="border-t border-gray-100 my-1"></div>
+                            <a href="#" class="flex items-center gap-3 px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 transition-colors font-medium">
+                                <i class="fas fa-briefcase text-blue-800 w-4"></i> Authority Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-amber-400 text-2xl focus:outline-none transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-y-0 right-0 w-72 bg-white text-gray-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col border-l-4 border-amber-500">
+             <div class="p-4 bg-blue-900 flex justify-between items-center">
+                <span class="font-bold text-xl text-white">Menu</span>
+                <button id="close-menu-btn" class="text-white hover:text-amber-400 text-xl focus:outline-none">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="px-6 py-6 flex flex-col space-y-2 overflow-y-auto flex-grow bg-gray-50">
+                <a href="#" class="text-lg text-gray-700 hover:bg-blue-100 hover:text-blue-900 font-medium flex items-center gap-3 p-3 rounded-lg transition-colors"><i class="fas fa-home text-blue-800 w-5"></i> Home</a>
+                <a href="#" class="text-lg text-gray-700 hover:bg-blue-100 hover:text-blue-900 font-medium flex items-center gap-3 p-3 rounded-lg transition-colors"><i class="fas fa-map text-blue-800 w-5"></i> Allotment Slots</a>
+                <a href="#" class="text-lg text-gray-700 hover:bg-blue-100 hover:text-blue-900 font-medium flex items-center gap-3 p-3 rounded-lg transition-colors"><i class="fas fa-file-alt text-blue-800 w-5"></i> Applications</a>
+                
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <button id="mobile-login-toggle" class="flex justify-between items-center w-full text-lg text-gray-700 font-medium focus:outline-none p-3 hover:bg-blue-100 rounded-lg">
+                        <span class="flex items-center gap-3"><i class="fas fa-lock text-blue-800 w-5"></i> Login Access</span>
+                        <i id="mobile-caret" class="fas fa-caret-down text-sm text-blue-800 transition-transform duration-300"></i>
+                    </button>
+                    <div id="mobile-login-menu" class="hidden flex-col space-y-1 mt-2 pl-4">
+                        <a href="#" class="text-gray-600 hover:text-blue-800 font-medium flex items-center gap-2 py-2 pl-8 border-l-2 border-blue-200 hover:border-amber-500"><i class="fas fa-user-circle text-amber-500"></i> Applicant Login</a>
+                        <a href="#" class="text-gray-600 hover:text-blue-800 font-medium flex items-center gap-2 py-2 pl-8 border-l-2 border-blue-200 hover:border-amber-500"><i class="fas fa-building-user text-amber-500"></i> Authority Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-overlay" class="fixed inset-0 bg-blue-900/80 hidden z-40 transition-opacity"></div>
+    </nav>
+
+    <div class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 w-2/3 h-full bg-blue-50 -skew-x-12 transform origin-top-right z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 border-l-4 border-amber-500 text-blue-900 text-sm font-bold mb-6 uppercase tracking-wider">
+                        Official Government Portal
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 tracking-tight leading-tight mb-6">
+                        Transparent Land Allocation System.
+                        <span class="block text-amber-500">Secure Your Plot Today.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-xl border-l-4 border-gray-200 pl-4">
+                        A streamlined digital platform for applying, tracking, and acquiring regulated land parcels for development.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-md font-bold shadow-md transition-all flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                            View Available Slots <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                        <button class="bg-white hover:bg-blue-50 text-blue-900 border-2 border-blue-900 px-8 py-4 rounded-md font-bold transition-all flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                            Track Status
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative lg:ml-auto">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="City Planning" class="rounded-lg shadow-2xl border-8 border-blue-900 relative z-10 w-full h-auto object-cover">
+                    <div class="absolute top-4 -right-4 w-full h-full border-4 border-amber-500 rounded-lg z-0"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-20 bg-gray-100 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-2 border-gray-200 pb-4">
+                 <div>
+                    <h2 class="text-3xl font-bold text-blue-900 mb-2">Land Categories</h2>
+                    <p class="text-gray-600">Select a zone type to browse available parcels.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-blue-900 font-bold hover:text-amber-600 transition">View All Categories <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 card-shadow border-t-4 border-blue-600 hover-card transition-all group cursor-pointer">
+                    <i class="fas fa-home text-4xl text-blue-900 mb-4 group-hover:text-amber-500 transition-colors"></i>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Residential</h3>
+                    <p class="text-gray-500 text-sm mb-4">Housing projects and individual villa plots.</p>
+                    <span class="text-blue-700 text-sm font-bold uppercase tracking-wider group-hover:underline">Browse &rarr;</span>
+                </div>
+
+                 <div class="bg-white p-8 card-shadow border-t-4 border-amber-500 hover-card transition-all group cursor-pointer">
+                    <i class="fas fa-building text-4xl text-blue-900 mb-4 group-hover:text-amber-500 transition-colors"></i>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Commercial</h3>
+                    <p class="text-gray-500 text-sm mb-4">Retail, office spaces, and mixed-use zones.</p>
+                    <span class="text-blue-700 text-sm font-bold uppercase tracking-wider group-hover:underline">Browse &rarr;</span>
+                </div>
+
+                 <div class="bg-white p-8 card-shadow border-t-4 border-green-600 hover-card transition-all group cursor-pointer">
+                    <i class="fas fa-tractor text-4xl text-blue-900 mb-4 group-hover:text-amber-500 transition-colors"></i>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Agricultural</h3>
+                    <p class="text-gray-500 text-sm mb-4">Arable land reserved for farming activities.</p>
+                    <span class="text-blue-700 text-sm font-bold uppercase tracking-wider group-hover:underline">Browse &rarr;</span>
+                </div>
+
+                 <div class="bg-white p-8 card-shadow border-t-4 border-red-600 hover-card transition-all group cursor-pointer">
+                    <i class="fas fa-industry text-4xl text-blue-900 mb-4 group-hover:text-amber-500 transition-colors"></i>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Industrial</h3>
+                    <p class="text-gray-500 text-sm mb-4">Manufacturing units and warehousing plots.</p>
+                    <span class="text-blue-700 text-sm font-bold uppercase tracking-wider group-hover:underline">Browse &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-24 bg-blue-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 30px 30px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">The Allotment Process</h2>
+                <p class="text-blue-200">Three steps to secure your land usage rights.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="flex flex-col items-center text-center relative">
+                     <div class="hidden md:block absolute top-12 left-1/2 w-full h-1 bg-blue-700 z-0"></div>
+                    
+                    <div class="w-24 h-24 bg-amber-500 rounded-md rotate-45 flex items-center justify-center shadow-lg relative z-10 mb-8">
+                        <div class="-rotate-45">
+                            <i class="fas fa-id-card text-3xl text-white"></i>
+                        </div>
+                        <div class="absolute -top-3 -right-3 w-10 h-10 bg-white text-blue-900 rounded-full flex items-center justify-center text-xl font-bold shadow-sm z-20 border-2 border-blue-900">1</div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Registration</h4>
+                    <p class="text-blue-200 text-sm max-w-xs">Verified profile creation for individuals or entities.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center relative">
+                     <div class="hidden md:block absolute top-12 left-1/2 w-full h-1 bg-blue-700 z-0"></div>
+
+                    <div class="w-24 h-24 bg-white rounded-md rotate-45 flex items-center justify-center shadow-lg relative z-10 mb-8">
+                        <div class="-rotate-45">
+                             <i class="fas fa-file-contract text-3xl text-blue-900"></i>
+                        </div>
+                         <div class="absolute -top-3 -right-3 w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-sm z-20 border-2 border-white">2</div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Application & Due Diligence</h4>
+                    <p class="text-blue-200 text-sm max-w-xs">Submission of documents and official verification process.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center relative">
+                    <div class="w-24 h-24 bg-amber-500 rounded-md rotate-45 flex items-center justify-center shadow-lg relative z-10 mb-8">
+                         <div class="-rotate-45">
+                            <i class="fas fa-check-double text-3xl text-white"></i>
+                        </div>
+                        <div class="absolute -top-3 -right-3 w-10 h-10 bg-white text-blue-900 rounded-full flex items-center justify-center text-xl font-bold shadow-sm z-20 border-2 border-blue-900">3</div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Allotment Grant</h4>
+                    <p class="text-blue-200 text-sm max-w-xs">Issuance of digital allotment letter and usage rights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-blue-950 pt-16 pb-8 text-blue-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fas fa-map text-amber-500 text-2xl"></i>
+                        <span class="font-bold text-2xl text-white">TerraPortal</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">The official digital platform for transparent and efficient land management and allocation services.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-amber-400 transition">Available Plots</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Application Guidelines</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Scheme Details</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Contact Support</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-amber-500"></i> 1800-TERRA-HELP</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-amber-500"></i> support@terraportal.gov</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-900 w-full pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 TerraPortal Authority. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-overlay');
+        const loginToggle = document.getElementById('mobile-login-toggle');
+        const loginMenu = document.getElementById('mobile-login-menu');
+        const mobileCaret = document.getElementById('mobile-caret');
+
+        function openMenu() {
+            mobileMenu.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('translate-x-full');
+            overlay.classList.remove('opacity-100');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            loginMenu.classList.add('hidden');
+            loginMenu.classList.remove('flex');
+            mobileCaret.classList.remove('rotate-180');
+            document.body.style.overflow = ''; 
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        loginToggle.addEventListener('click', () => {
+            if (loginMenu.classList.contains('hidden')) {
+                loginMenu.classList.remove('hidden');
+                loginMenu.classList.add('flex');
+                mobileCaret.classList.add('rotate-180');
+            } else {
+                loginMenu.classList.add('hidden');
+                loginMenu.classList.remove('flex');
+                mobileCaret.classList.remove('rotate-180');
+            }
+        });
+    </script>
+</body>
+</html>
